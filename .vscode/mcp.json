@@ -1,0 +1,13 @@
+{
+    "servers": {
+        "McpServer.MCP": {
+            "type": "stdio",
+            "command": "dotnet",
+            "args": [
+                "run",
+                "--project",
+                "${workspaceFolder}/McpLayerServer.MCP"
+            ]
+        }
+    }
+}

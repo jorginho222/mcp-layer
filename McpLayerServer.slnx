@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="McpLayerServer.Application/McpLayerServer.Application.csproj" />
+  <Project Path="McpLayerServer.Infrastructure/McpLayerServer.Infrastructure.csproj" />
+  <Project Path="McpLayerServer.MCP/McpLayerServer.MCP.csproj" />
+</Solution>
