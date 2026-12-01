@@ -9,6 +9,10 @@ var builder = Host.CreateApplicationBuilder(args);
 builder.Services.AddSingleton<IGetBeerRepository, GetBeerRepository>();
 builder.Services.AddSingleton<GetBeerUseCase>();
 
+// Typed HttpClient: PostRepository is transient, so its consumers must not be singletons.
+builder.Services.AddHttpClient<IGetRepository<PostDto>, PostRepository>();
+builder.Services.AddTransient<GetPostUseCase>();
+
 // Configure all logs to go to stderr (stdout is used for the MCP protocol messages).
 builder.Logging.AddConsole(o => o.LogToStandardErrorThreshold = LogLevel.Trace);
 
@@ -17,6 +21,7 @@ builder.Services
     .AddMcpServer()
     .WithStdioServerTransport()
     .WithTools<RandomNumberTools>()
-    .WithTools<BeerTools>();
+    .WithTools<BeerTools>()
+    .WithTools<PostsTool>();
 
 await builder.Build().RunAsync();
