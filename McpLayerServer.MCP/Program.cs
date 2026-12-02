@@ -9,9 +9,11 @@ var builder = Host.CreateApplicationBuilder(args);
 builder.Services.AddSingleton<IGetBeerRepository, GetBeerRepository>();
 builder.Services.AddSingleton<GetBeerUseCase>();
 
-// Typed HttpClient: PostRepository is transient, so its consumers must not be singletons.
+// Typed HttpClients: these repositories are transient, so their consumers must not be singletons.
 builder.Services.AddHttpClient<IGetRepository<PostDto>, PostRepository>();
 builder.Services.AddTransient<GetPostUseCase>();
+builder.Services.AddHttpClient<IGetRepository<QuotationDTO>, QuotationRepository>();
+builder.Services.AddTransient<GetQuotationUseCase>();
 
 builder.Services.AddSingleton<IGetRepository<ProductDTO>, ProductRepository>();
 builder.Services.AddSingleton<ISaveRepository<ProductDTO>, ProductRepository>();
@@ -28,6 +30,7 @@ builder.Services
     .WithTools<RandomNumberTools>()
     .WithTools<BeerTools>()
     .WithTools<PostsTool>()
-    .WithTools<ProductTools>();
+    .WithTools<ProductTools>()
+    .WithTools<QuotationTools>();
 
 await builder.Build().RunAsync();
