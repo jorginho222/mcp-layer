@@ -13,6 +13,11 @@ builder.Services.AddSingleton<GetBeerUseCase>();
 builder.Services.AddHttpClient<IGetRepository<PostDto>, PostRepository>();
 builder.Services.AddTransient<GetPostUseCase>();
 
+builder.Services.AddSingleton<IGetRepository<ProductDTO>, ProductRepository>();
+builder.Services.AddSingleton<ISaveRepository<ProductDTO>, ProductRepository>();
+builder.Services.AddSingleton<GetProductUseCase>();
+builder.Services.AddSingleton<AddProductUseCase>();
+
 // Configure all logs to go to stderr (stdout is used for the MCP protocol messages).
 builder.Logging.AddConsole(o => o.LogToStandardErrorThreshold = LogLevel.Trace);
 
@@ -22,6 +27,7 @@ builder.Services
     .WithStdioServerTransport()
     .WithTools<RandomNumberTools>()
     .WithTools<BeerTools>()
-    .WithTools<PostsTool>();
+    .WithTools<PostsTool>()
+    .WithTools<ProductTools>();
 
 await builder.Build().RunAsync();
