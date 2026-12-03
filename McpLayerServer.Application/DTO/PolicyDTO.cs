@@ -10,8 +10,6 @@ public class PolicyDTO
     public int PaymentOptionInstallments { get; set; }
     public decimal PaymentOptionInstallmentAmount { get; set; }
     public string PaymentMethod { get; set; } = string.Empty;
-    public string InsuredEmail { get; set; } = string.Empty;
-    public string VehicleLicensePlate { get; set; } = string.Empty;
     public string VehicleType { get; set; } = string.Empty;
     public string VehicleMake { get; set; } = string.Empty;
     public string VehicleModel { get; set; } = string.Empty;
