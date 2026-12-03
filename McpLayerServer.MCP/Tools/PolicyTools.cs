@@ -12,8 +12,8 @@ internal class PolicyTools(GetPolicyUseCase getPolicyUseCase)
         "THIRD_PARTY_EXTENDED: responsabilidad civil y robo, " +
         "FULL_COVERAGE: responsabilidad civil, robo y daños), " +
         "cantidad de cuotas e importe de la cuota en dólares (USD; la primera cuota puede diferir en centavos), " +
-        "medio de pago (CARD: tarjeta, CBU: débito en cuenta bancaria), email del asegurado, " +
-        "patente, tipo (CAR: auto, MOTORCYCLE: moto, SUV, PICKUP, VAN: utilitario, TRUCK: camión, BUS: ómnibus), " +
+        "medio de pago (CARD: tarjeta, CBU: débito en cuenta bancaria), " +
+        "tipo (CAR: auto, MOTORCYCLE: moto, SUV, PICKUP, VAN: utilitario, TRUCK: camión, BUS: ómnibus), " +
         "marca, modelo, versión, año y valor en dólares (USD) del vehículo, " +
         "código postal, localidad, provincia, zona y fecha de emisión.")
     ]
