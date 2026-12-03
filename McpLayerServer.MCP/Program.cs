@@ -14,6 +14,8 @@ builder.Services.AddHttpClient<IGetRepository<PostDto>, PostRepository>();
 builder.Services.AddTransient<GetPostUseCase>();
 builder.Services.AddHttpClient<IGetRepository<QuotationDTO>, QuotationRepository>();
 builder.Services.AddTransient<GetQuotationUseCase>();
+builder.Services.AddHttpClient<IGetRepository<PolicyDTO>, PolicyRepository>();
+builder.Services.AddTransient<GetPolicyUseCase>();
 
 builder.Services.AddSingleton<IGetRepository<ProductDTO>, ProductRepository>();
 builder.Services.AddSingleton<ISaveRepository<ProductDTO>, ProductRepository>();
@@ -31,6 +33,7 @@ builder.Services
     .WithTools<BeerTools>()
     .WithTools<PostsTool>()
     .WithTools<ProductTools>()
-    .WithTools<QuotationTools>();
+    .WithTools<QuotationTools>()
+    .WithTools<PolicyTools>();
 
 await builder.Build().RunAsync();
