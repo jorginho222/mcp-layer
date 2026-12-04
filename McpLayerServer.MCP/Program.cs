@@ -9,12 +9,16 @@ var builder = Host.CreateApplicationBuilder(args);
 builder.Services.AddSingleton<IGetBeerRepository, GetBeerRepository>();
 builder.Services.AddSingleton<GetBeerUseCase>();
 
+// Only for the car-insurance clients: the key must not reach other APIs.
+var carInsuranceApiKey = builder.Configuration["CAR_INSURANCE_API_KEY"];
+void AddApiKey(HttpClient client) => client.DefaultRequestHeaders.Add("X-API-Key", carInsuranceApiKey);
+
 // Typed HttpClients: these repositories are transient, so their consumers must not be singletons.
 builder.Services.AddHttpClient<IGetRepository<PostDto>, PostRepository>();
 builder.Services.AddTransient<GetPostUseCase>();
-builder.Services.AddHttpClient<IGetRepository<QuotationDTO>, QuotationRepository>();
+builder.Services.AddHttpClient<IGetRepository<QuotationDTO>, QuotationRepository>(AddApiKey);
 builder.Services.AddTransient<GetQuotationUseCase>();
-builder.Services.AddHttpClient<IGetRepository<PolicyDTO>, PolicyRepository>();
+builder.Services.AddHttpClient<IGetRepository<PolicyDTO>, PolicyRepository>(AddApiKey);
 builder.Services.AddTransient<GetPolicyUseCase>();
 
 builder.Services.AddSingleton<IGetRepository<ProductDTO>, ProductRepository>();

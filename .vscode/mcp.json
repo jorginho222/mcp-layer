@@ -1,4 +1,12 @@
 {
+    "inputs": [
+        {
+            "type": "promptString",
+            "id": "car-insurance-api-key",
+            "description": "API key of the car-insurance API",
+            "password": true
+        }
+    ],
     "servers": {
         "McpServer.MCP": {
             "type": "stdio",
@@ -7,7 +15,10 @@
                 "run",
                 "--project",
                 "${workspaceFolder}/McpLayerServer.MCP"
-            ]
+            ],
+            "env": {
+                "CAR_INSURANCE_API_KEY": "${input:car-insurance-api-key}"
+            }
         }
     }
 }

@@ -18,6 +18,8 @@ There is no test project yet. `.vscode/mcp.json` registers the server for VS Cod
 
 **stdout is reserved for MCP protocol messages.** All logging is routed to stderr in `Program.cs`; never write to `Console.Out` from tool code or you will corrupt the protocol stream.
 
+`get_quotations` and `get_policies` call the car-insurance API (`localhost:8080`) and need its API key in the `CAR_INSURANCE_API_KEY` environment variable; VS Code prompts for it. car-insurance only gets the key's SHA-256 hash, in `REPORTS_MCP_API_KEY_HASHES`. Without the key the server still starts, but those two tools fail with a 401. Never commit the key.
+
 ## Architecture
 
 Three projects, dependencies pointing inward:

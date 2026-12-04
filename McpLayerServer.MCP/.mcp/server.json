@@ -12,7 +12,14 @@
         "type": "stdio"
       },
       "packageArguments": [],
-      "environmentVariables": []
+      "environmentVariables": [
+        {
+          "name": "CAR_INSURANCE_API_KEY",
+          "description": "API key of the car-insurance API, needed by the quotation and policy tools",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
     }
   ],
   "repository": {
